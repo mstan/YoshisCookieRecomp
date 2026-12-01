@@ -19,11 +19,10 @@ Built with the [NESRecomp](https://github.com/mstan/nesrecomp) framework.
 Default cycle controls: arrows move, Z is A, X is B, Enter is Start and
 Backslash is Select. Escape opens the menu, Tab fast-forwards, and F8/F9
 save/load the cycle state. Use Controls to remap inputs in `config.ini`.
-Older `keybinds.ini` and F5/F6/F7 instructions below apply to the legacy host.
 
 The normal build now uses the cycle CPU backend. Code is generated from the
-original ROM during configure and stays in the build directory. Run `setup.bat`
-or `setup.sh` to initialize the pinned engine/UI submodules, then configure:
+original ROM during configure and stays in the build directory. Run `git submodule update --init --recursive`
+to fetch the pinned engine/UI submodules, then configure:
 
 ```sh
 cmake -S . -B build-cycle -DNESRECOMP_ROM="/path/to/Game.nes"
@@ -87,15 +86,10 @@ Requires Visual Studio 2022 and CMake 3.20+.
 git clone https://github.com/mstan/YoshisCookieRecomp
 cd YoshisCookieRecomp
 
-# Windows
-setup.bat
-
-# Linux / macOS
-chmod +x setup.sh && ./setup.sh
+git submodule update --init --recursive
 ```
 
-This initializes the pinned [nesrecomp](https://github.com/mstan/nesrecomp)
-submodule and links the Nestopia oracle core.
+This fetches the pinned [nesrecomp](https://github.com/mstan/nesrecomp) and recomp-ui submodules.
 
 Then build:
 
@@ -111,7 +105,6 @@ Place your `Yoshi's Cookie (USA).nes` ROM in the build directory or select it at
 This is a **static recompiler**, not an emulator. The original 6502 machine code is translated to C at build time, then compiled to native x64. The NES PPU, APU, and mapper are simulated by the runner library.
 
 - `game.toml` — recompiler configuration (trampolines, inline dispatch, data regions)
-- `extras.c` — game-specific hooks (ROM CRC verification)
 - `nesrecomp/` — framework submodule (recompiler + runner)
 
 ## ROM Details
